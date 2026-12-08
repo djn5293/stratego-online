@@ -1,0 +1,81 @@
+:root{
+  --p-one-colour: #ff0000;
+  --p-two-colour: #0000ff;
+}
+/* Beige board cells provide clear collision and drop targets. */
+.game-board {
+  display: block;
+  max-width: 700px;
+  /* width: 100%; */
+  height: auto;
+  margin: auto;
+  touch-action: none;
+}
+
+.game-cell {
+  fill: beige;
+  stroke: black;
+  stroke-width: 1px;
+  cursor: pointer;
+}
+
+.game-cell:hover { fill: #dbeafe; }
+
+/* Lake cells match the server-side blocked board coordinates. */
+.game-cell.lake { fill: #60a5fa; cursor: not-allowed; }
+
+.piece-hold-area rect { fill: #f3f4f6; stroke: #6b7280; stroke-dasharray: 6 4; }
+.piece-hold-area .hold-label { fill: #374151; font-size: 14px; font-weight: 600; }
+.game-piece.held circle { stroke-dasharray: 4 2; }
+
+.game-piece { cursor: grab; touch-action: none; }
+.game-piece.dragging { cursor: grabbing; }
+.game-piece circle { fill: #6b7280; stroke: #111827; stroke-width: 2px; }
+/* .game-piece.playerOne circle { fill: #ef4444; }
+.game-piece.playerTwo circle { fill: #2563eb; } */
+.game-piece.selected circle { stroke: #facc15; stroke-width: 5px; }
+
+.game-piece text {
+  fill: white;
+  font-size: 18px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.is-lake{
+  fill: 'cyan';
+}
+
+.game-piece.playerOne circle{
+  fill: var(--p-one-colour);
+}
+
+.game-piece.playerTwo circle{
+  fill: var(--p-two-colour);
+}
+
+.commanders-display{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-status h3{
+  text-align: center;
+  margin: 1rem auto;
+  font-size: 1.5rem;
+}
+
+.playerPlate{
+  background: white;
+  padding: 1rem;
+  border-radius: 0.7rem;
+  color: white;
+  margin: 2rem;
+}
+.playerPlate.playerOne{
+  background: var(--p-one-colour);
+}
+.playerPlate.playerTwo{
+  background: var(--p-two-colour);
+}
