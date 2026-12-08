@@ -6,6 +6,9 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { createServer, ServerResponse, type IncomingMessage } from 'node:http';
 import type { Duplex } from 'node:stream';
 import cors from "cors";
+import { readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import authRouter from './service/auth.ts';
 import gameRouter from './service/game.ts';
 import inviteRouter from './service/invites.ts';
@@ -36,13 +39,18 @@ interface Credentials {
 // console.log(`${process.env.DB_HOST}`);
 
 // Share one PostgreSQL connection pool between account queries and sessions.
-const pool = new Pool({
-  host: process.env.GSSO_DB_POSTGRES_URL,
-  port: DB_PORT, //set the port to the one listed
-  user: process.env.DB_USER,
-  password: `${process.env.DB_PASSWORD}`, //added empty string concat to ensure interpolation as string
-  database: process.env.DB_NAME
-});
+// Railway provides DATABASE_URL (reference to the Postgres service); fall back to discrete vars locally.
+const pool = new Pool(
+  process.env.DATABASE_URL
+    ? { connectionString: process.env.DATABASE_URL }
+    : {
+        host: process.env.GSSO_DB_POSTGRES_URL,
+        port: DB_PORT, //set the port to the one listed
+        user: process.env.DB_USER,
+        password: `${process.env.DB_PASSWORD}`, //added empty string concat to ensure interpolation as string
+        database: process.env.DB_NAME
+      }
+);
 // const PostgreSQLStore = connectPgSimple(session)
 const isProduction = process.env.NODE_ENV === 'production'
 const sessionSecret = process.env.SESSION_SECRET
@@ -308,6 +316,12 @@ const heartbeat = setInterval(() => {
 }, 30_000);
 
 wss.on('close', () => clearInterval(heartbeat));
+
+// Create tables if missing (all files use IF NOT EXISTS). create-db is skipped: the database already exists.
+const ddlDir = join(dirname(fileURLToPath(import.meta.url)), 'ddl', 'create')
+for (const name of ['create-table-players','create-table-games','create-table-pieces','create-table-invitations','create-table-lobby-messages','create-table-game-messages','create-table-direct-messages']) {
+  await pool.query(await readFile(join(ddlDir, `${name}.sql`), 'utf8'))
+}
 
 server.listen(API_PORT, ()=>{
   console.log(`Server is listening on port http://localhost:${API_PORT}.`)
