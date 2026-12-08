@@ -37,7 +37,7 @@ interface Credentials {
 
 // Share one PostgreSQL connection pool between account queries and sessions.
 const pool = new Pool({
-  host: process.env.DB_HOST,
+  host: process.env.GSSO_DB_POSTGRES_URL,
   port: DB_PORT, //set the port to the one listed
   user: process.env.DB_USER,
   password: `${process.env.DB_PASSWORD}`, //added empty string concat to ensure interpolation as string
