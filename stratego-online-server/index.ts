@@ -103,6 +103,8 @@ if (isProduction && !sessionSecret) {
 }
 
 // Parse JSON requests and persist opaque, HTTP-only login sessions in Postgres.
+// Railway terminates TLS at its proxy; trust it so Secure cookies are issued.
+app.set('trust proxy', 1)
 app.use(express.json({ limit: '10kb' }))
 const sessionMiddleware = session({
     // store: new PostgreSQLStore({
@@ -114,7 +116,9 @@ const sessionMiddleware = session({
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      sameSite: 'lax',
+      // Front end and API live on different sites in production, so the cookie
+      // must be SameSite=None (which requires Secure) to be sent on XHR requests.
+      sameSite: isProduction ? 'none' : 'lax',
       // Local HTTP development must not set Secure cookies; production requires HTTPS.
       secure: isProduction,
       maxAge: 24 * 60 * 60 * 1000,
