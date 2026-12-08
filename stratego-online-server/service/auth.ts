@@ -70,6 +70,8 @@ authRouter.post("/login", async (req, res, next) => {
       return res.status(401).json({ error: "Invalid username or password." });
     }
 
+    console.log("attempting to log in")
+
     await startSession(req, player.id);
     return res.status(200).json({ user: player });
   } catch (error) {
