@@ -2,6 +2,7 @@ import api from './api';
 
 /** Authenticate a user and create the server-side session. */
 export async function login(content: object) {
+  console.log("axios logging in")
   const response = await api.post('/login', content);
   return response.data;
 }
@@ -14,7 +15,6 @@ export async function signUp(payload: object) {
 
 /** Destroy the server-side session and clear the browser cookie. */
 export async function logout(payload: object = {}) {
-  console.log("axios logging in")
   const response = await api.post('/logout', payload);
   return response.data;
 }
