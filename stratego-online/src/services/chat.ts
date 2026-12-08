@@ -100,7 +100,8 @@ function receiveMessage(event: MessageEvent<string>): void {
 }
 
 function chatSocketUrl(): URL {
-  const url = new URL("/chat", api.defaults.baseURL ?? window.location.origin);
+  const base = new URL(api.defaults.baseURL ?? "/", window.location.origin);
+  const url = new URL(`${base.pathname.replace(/\/$/, "")}/chat`, base.origin);
   url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
   return url;
 }
