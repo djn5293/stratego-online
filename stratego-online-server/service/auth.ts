@@ -63,6 +63,7 @@ authRouter.post("/signup", async (req, res, next) => {
 
 // Login
 authRouter.post("/login", async (req, res, next) => {
+  console.log("Login has reached service layer.");
   try {
     const player = await login(req.body.username, req.body.password);
 
