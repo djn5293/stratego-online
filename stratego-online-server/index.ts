@@ -54,8 +54,7 @@ const app = express()
 //This is to whitelist specific urls to make requests
 // Allow only local frontend origins. Credentialed session requests cannot use a wildcard origin.
 const allowedOrigins = new Set([
-  `http://localhost:${FRONTEND_PORT}`,
-  `http://127.0.0.1:${FRONTEND_PORT}`,
+  process.env.ALLOWED_ORIGINS
 ]);
 
 const corsOptions = {
