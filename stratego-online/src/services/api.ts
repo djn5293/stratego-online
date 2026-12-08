@@ -1,4 +1,5 @@
 import axios from "axios";
+import 'dotenv/config'
 /**
  * The file containing routes which can be consumed by the front end.
  */
