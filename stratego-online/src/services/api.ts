@@ -1,12 +1,10 @@
 import axios from "axios";
-import 'dotenv/config'
 /**
  * The file containing routes which can be consumed by the front end.
  */
+// Vite inlines VITE_* variables at build time; process.env does not exist in the browser.
 const api = axios.create({
-  //solved process is not defined issue by setting this baseURL to the correct URL
-  //TODO: find a way to do this without hardcoding it.
-  baseURL: `http://romantic-courage-production-374bf9d0.up.railway.app:8080`,
+  baseURL: import.meta.env.VITE_BACKEND_HOST,
   timeout: 8000,
   // Send the express-session cookie with login and protected API requests.
   withCredentials: true,
