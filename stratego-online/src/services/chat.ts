@@ -100,7 +100,10 @@ function receiveMessage(event: MessageEvent<string>): void {
 }
 
 function chatSocketUrl(): URL {
-  const url = new URL("/chat", api.defaults.baseURL ?? window.location.origin);
+  // api.defaults.baseURL may be a relative path such as "/api", which is not a valid
+  // URL base. Resolve it against the page origin so it works for relative and absolute values.
+  const base = new URL(api.defaults.baseURL ?? "/", window.location.origin);
+  const url = new URL(`${base.pathname.replace(/\/$/, "")}/chat`, base.origin);
   url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
   return url;
 }
