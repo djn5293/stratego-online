@@ -69,35 +69,37 @@ onMounted(loadInvites);
 </script>
 
 <template>
-  <main class="card">
+  <main>
     <h1>Invitations</h1>
-    <p v-if="loading">Loading invitations...</p>
+    <h2 v-if="loading">Loading invitations...</h2>
     <p v-if="error" class="error">{{ translateErrMsg(error) }}</p>
 
     <section v-if="!loading">
       <h2>Received</h2>
-      <ul class="item-list">
-        <li v-for="invite in received" :key="invite.id" class="item-row">
+      <table class="received-invite-list">
+        <tr v-for="invite in received" :key="invite.id" class="invite-row">
           <strong>
             From player
             <UsernameDisplayView :user-id="invite.senderId"></UsernameDisplayView>
           </strong>
-          <span>
-            <button type="button" @click="accept(invite.id)">Accept</button>
-            <button type="button" class="secondary" @click="reject(invite.id)">Reject</button>
-          </span>
-        </li>
-      </ul>
+          <td>
+            <button type="button" @click="accept(invite.id)" class="accept-btn">Accept</button>
+          </td>
+          <td>
+            <button type="button" @click="reject(invite.id)" class="reject-btn">Reject</button>
+          </td>
+        </tr>
+      </table>
       <p v-if="received.length === 0">No pending invitations.</p>
 
       <h2>Sent</h2>
-      <ul class="item-list">
-        <li v-for="invite in sent" :key="invite.id" class="item-row">
-          <strong>To player {{ invite.recipientId }}</strong><br/>
-          <UsernameDisplayView :user-id="invite.recipientId"></UsernameDisplayView><br/>
-          <span>Pending</span>
-        </li>
-      </ul>
+      <table class="sent-invite-list">
+        <tr v-for="invite in sent" :key="invite.id" class="invite-row">
+          <td><strong>To player {{ invite.recipientId }}</strong></td>
+          <td><UsernameDisplayView :user-id="invite.recipientId"></UsernameDisplayView></td>
+          <td><span>Pending</span></td>
+        </tr>
+      </table>
       <p v-if="sent.length === 0">No pending sent invitations.</p>
     </section>
   </main>
