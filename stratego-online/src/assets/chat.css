@@ -37,7 +37,7 @@
 
 .sent-messages {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   gap: 0.25rem;
   min-height: 12rem;
   max-height: 26rem;
