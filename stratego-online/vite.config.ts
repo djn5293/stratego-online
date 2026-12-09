@@ -20,7 +20,7 @@ export default defineConfig(({mode}) => {
       changeOrigin: true,
       secure: true,
       ws: true,
-      // rewrite: (path: string) => path.replace(/^\/api/, ''),
+      rewrite: (path: string) => path.replace(/^\/api/, ''),
     },
   };
   return {
