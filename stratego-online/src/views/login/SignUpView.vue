@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useRouter } from "vue-router";
-import { login, signUp } from "@/services/auth";
+import { signUp } from "@/services/auth";
 import { useMeStore } from "@/stores/me";
 import { errAsError, translateErrMsg } from "@/services/error";
 
@@ -33,13 +33,13 @@ async function handleSubmit() {
       password: newUser.value.password,
     });
 
-    await login({username: response.username, password: newUser.value.password});
+    // await login({username: response.username, password: newUser.value.password});
     meStore.setUser(response.user);
-    // await router.push({ name: "login" });
+    await router.push({ name: "login" });
 
     //return the route that initially required authentication
-    const redirect = router.currentRoute.value.query.redirect;
-    await router.push(typeof redirect === "string" ? redirect : { name: "invites" });
+    // const redirect = router.currentRoute.value.query.redirect;
+    // await router.push(typeof redirect === "string" ? redirect : { name: "invites" });
   } catch (err) {
     error.value = errAsError(err, "Signup failed.");
   } finally {
