@@ -33,7 +33,7 @@ import '../assets/chat.css';
       if (update.type === "message") {
         if (!messages.value.some((message) => message.id === update.message.id)) {
           console.log(messages.value);
-          messages.value.push(update.message);
+          messages.value.unshift(update.message);
         }
         return;
       }
