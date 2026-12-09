@@ -127,16 +127,14 @@ export async function getChatMessages(
         result = await pool.query<InsertedMessage>(
             `SELECT "id", "sender_id", "content", "sent"
             FROM "lobby_messages"
-            ORDER BY "sent", "id"
-            LIMIT 100`
+            ORDER BY "sent", "id"`
         )
     } else if (room.type === "game"){
         result = await pool.query<InsertedMessage>(
             `SELECT "id", "sender_id", "content", "date_sent" AS "sent"
             FROM "game_messages"
             WHERE "game_id" = $1
-            ORDER BY "date_sent", "id"
-            LIMIT 100`,
+            ORDER BY "date_sent", "id"`,
         [room.id]);
     } else if (room.type === "player"){
         result = await pool.query<InsertedMessage>(
@@ -144,8 +142,7 @@ export async function getChatMessages(
             FROM "direct_messages"
             WHERE ("sender_id" = $1 AND "recipient_id" = $2)
                OR ("sender_id" = $2 AND "recipient_id" = $1)
-            ORDER BY "date_sent", "id"
-            LIMIT 100`,
+            ORDER BY "date_sent", "id"`,
         [playerId, room.id]);
     } else {
         throw new Error(`Room type does not exist`);
