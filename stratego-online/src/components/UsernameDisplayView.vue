@@ -37,8 +37,9 @@ async function loadUser() {
 onMounted(loadUser);
 </script>
 <template>
-  <span v-if="loading">LOADING</span>
+  <span v-if="loading">LOADING USERNAME</span>
   <span v-else-if="error" class="error">{{ translateErrMsg(error) }}</span>
-  <span v-if="user?.username">{{ user?.username }}</span>
+  <span v-if="user">{{ user.username }}</span>
+  <span v-else>Could not load username.</span>
 </template>
 
