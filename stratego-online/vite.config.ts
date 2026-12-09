@@ -15,6 +15,7 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   const targetURL = env.VITE_BACKEND_HOST;
+  const maxAge = 24 * 60 * 60 * 1000;
 
   // console.log(process.cwd(), Object.keys(env).filter(k => k.startsWith('VITE_')));
   // console.log(targetURL);
@@ -40,7 +41,7 @@ export default defineConfig(({mode}) => {
   },
   server: { proxy,
     headers: {
-      "strict-transport-security": "max-age=86400; includeSubDomains",
+      "strict-transport-security": `max-age=${maxAge}; includeSubDomains`,
       "x-content-type-options": "nosniff",
       "x-frame-options": "deny",
       "x-xss-protection": "1; mode=block",

@@ -26,11 +26,21 @@ async function loadUser() {
 
   try {
     const response = await getPlayer(props.userId);
+    console.log(response);
     user.value = response.user;
+    console.log(user.value?.username);
   } catch (err) {
     error.value = errAsError(err, "Could not load username.")
   } finally {
     loading.value = false;
+  }
+}
+
+function getUsername(){
+  if(user.value){
+    return user.value.username
+  } else {
+    return "Username could not be loaded."
   }
 }
 
@@ -39,7 +49,7 @@ onMounted(loadUser);
 <template>
   <span v-if="loading">LOADING USERNAME</span>
   <span v-else-if="error" class="error">{{ translateErrMsg(error) }}</span>
-  <span v-else-if="user && !loading">{{ user.username }}</span>
-  <span v-else>Could not load username.</span>
+  <span v-else-if="!loading">{{ getUsername() }}</span>
+  <!-- <span>{{ user?.username }}</span> -->
 </template>
 

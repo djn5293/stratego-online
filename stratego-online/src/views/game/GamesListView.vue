@@ -67,10 +67,16 @@ interface Piece {
   <div v-else-if="!loading && games.length > 0">
     <ul>
       <li class="game-listing" v-for="game in games" :key="game.id">
-        <h3>
+        <h3 class="game-listing-players-header">
+          <p>
+            Player 1: <UsernameDisplayView :user-id="game.playerOneId"/>
+          </p>
+          <p>
           VS
-          <UsernameDisplayView :user-id="game.playerTwoId" v-if="me?.id === game.playerOneId"/>
-          <UsernameDisplayView v-else :user-id="game.playerOneId"/>
+          </p>
+          <p>
+          Player2: <UsernameDisplayView :user-id="game.playerTwoId"/>
+          </p>
         </h3>
         <p>
           Started: {{ game.creationDate }}
