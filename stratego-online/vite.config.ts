@@ -15,6 +15,7 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   const targetURL = env.VITE_BACKEND_HOST;
+
   console.log(targetURL);
   const proxy = {
     '/api': {
@@ -43,7 +44,9 @@ export default defineConfig(({mode}) => {
       "x-frame-options": "deny",
       "x-xss-protection": "1; mode=block",
       "content-security-policy": "script-src 'self' 'sha256-ljgfRyA+rQLdERYr90sJ9dRLkTYUnUIAHmR1dX6cvmQ='"
-    }
+    },
+    host: '0.0.0.0',
+    allowedHosts: true,
    },
   // `vite preview` serves the production build; it needs its own proxy config.
   preview: {
@@ -51,4 +54,5 @@ export default defineConfig(({mode}) => {
     host: '0.0.0.0',
     allowedHosts: true,
   },
+
 }})

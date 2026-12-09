@@ -31,7 +31,7 @@ export function authenticatePlayer(req: express.Request, res: express.Response):
  * @returns 
  */
 function startSession(req: express.Request, playerId: number): Promise<void> {
-  console.log("Beginning session...")
+  console.log("Beginning session...");
   return new Promise((resolveSession, rejectSession) => {
     req.session.regenerate((error) => {
       if (error) {
