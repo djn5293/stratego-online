@@ -59,6 +59,8 @@ const sessionSecret = process.env.SESSION_SECRET
 const app = express()
 // const expressRouter = express.Router(); //create the router
 
+const maxAge = 24 * 60 * 60 * 1000;
+
 //This is to whitelist specific urls to make requests
 // Allow only local frontend origins. Credentialed session requests cannot use a wildcard origin.
 const allowedOrigins = new Set([
@@ -121,7 +123,7 @@ const sessionMiddleware = session({
       sameSite: isProduction ? 'none' : 'lax',
       // Local HTTP development must not set Secure cookies; production requires HTTPS.
       secure: isProduction,
-      maxAge: 24 * 60 * 60 * 1000,
+      maxAge: maxAge,
     },
   })
 app.use(sessionMiddleware)
@@ -134,7 +136,6 @@ app.use(json())
 app.use(authRouter)
 app.use(gameRouter)
 app.use(inviteRouter)
-app.disable('x-powered-by')
 
 
 // Validate untrusted request data before it reaches hashing or database queries.
@@ -329,8 +330,20 @@ for (const name of ['create-table-players','create-table-games','create-table-pi
 }
 
 server.listen(API_PORT, ()=>{
-  console.log(`Server is listening on port http://localhost:${API_PORT}.`)
+  console.log(`Server is listening on port ${API_PORT}.`)
 })
+
+app.disable('x-powered-by');
+app.use((req, res, next) => {
+  res.set({
+    "strict-transport-security": `max-age=${maxAge}; includeSubDomains`,
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "deny",
+    "x-xss-protection": "1; mode=block",
+    "content-security-policy": "script-src 'self' 'sha256-ljgfRyA+rQLdERYr90sJ9dRLkTYUnUIAHmR1dX6cvmQ='",
+    "X-Frame-Options": "'DENY' 'SAMEORIGIN'"
+  })
+});
 
 // Export these for integration tests and other server-side modules.
 
