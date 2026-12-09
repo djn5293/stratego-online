@@ -1,4 +1,4 @@
-// import connectPgSimple from 'connect-pg-simple'
+import connectPgSimple from 'connect-pg-simple'
 import express, { json, type ErrorRequestHandler } from 'express'
 import session from 'express-session'
 import { Pool, type QueryResultRow } from 'pg'
@@ -51,7 +51,7 @@ const pool = new Pool(
         database: process.env.DB_NAME
       }
 );
-// const PostgreSQLStore = connectPgSimple(session)
+const PostgreSQLStore = connectPgSimple(session)
 const isProduction = process.env.NODE_ENV === 'production'
 const sessionSecret = process.env.SESSION_SECRET
 
@@ -107,10 +107,10 @@ if (isProduction && !sessionSecret) {
 app.set('trust proxy', 1)
 app.use(express.json({ limit: '10kb' }))
 const sessionMiddleware = session({
-    // store: new PostgreSQLStore({
-    //   pool,
-    //   createTableIfMissing: true,
-    // }),
+    store: new PostgreSQLStore({
+      pool,
+      createTableIfMissing: true,
+    }),
     secret: sessionSecret ?? randomBytes(32).toString('hex'),
     resave: false,
     saveUninitialized: false,
