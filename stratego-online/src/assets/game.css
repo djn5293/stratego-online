@@ -60,7 +60,7 @@
   align-items: center;
 }
 
-.game-status h3{
+.game-status h3, .turn-tracker{
   text-align: center;
   margin: 1rem auto;
   font-size: 1.5rem;
