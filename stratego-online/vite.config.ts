@@ -16,6 +16,7 @@ export default defineConfig(({mode}) => {
 
   const targetURL = env.VITE_BACKEND_HOST;
 
+  console.log(process.cwd(), Object.keys(env).filter(k => k.startsWith('VITE_')));
   console.log(targetURL);
   const proxy = {
     '/api': {
