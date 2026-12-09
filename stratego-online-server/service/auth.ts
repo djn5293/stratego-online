@@ -52,6 +52,7 @@ function startSession(req: express.Request, playerId: number): Promise<void> {
 authRouter.post("/signup", async (req, res, next) => {
   try {
     const player = await signUp(req.body.username, req.body.password);
+    await login(req.body.username, req.body.password);
     return res.status(201).json({ user: player });
   } catch (error) {
     if (isUniqueViolation(error)) {

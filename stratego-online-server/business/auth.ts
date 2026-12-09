@@ -36,9 +36,9 @@ export async function signUp(username: string, rawPassword: string): Promise<Pub
   const player = result.rows[0];
   if (!player) throw new Error("Unable to create player.");
 
-  return login(username, rawPassword); //log in after signing up.
+  // return login(username, rawPassword); //log in after signing up.
 
-  // return { id: player.id, username: player.uname };
+  return { id: player.id, username: player.uname };
 }//signup
 
 /** Authenticate a user and return only public player data when successful. */
