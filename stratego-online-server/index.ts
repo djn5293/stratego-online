@@ -134,6 +134,7 @@ app.use(json())
 app.use(authRouter)
 app.use(gameRouter)
 app.use(inviteRouter)
+app.disable('x-powered-by')
 
 
 // Validate untrusted request data before it reaches hashing or database queries.
