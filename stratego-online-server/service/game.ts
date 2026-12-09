@@ -34,7 +34,7 @@ gameRouter.get("/game/:id", async (req, res, next) => {
   if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
-  if (!gameId) return res.status(400).json({ error: "Invalid game ID." });
+  if (gameId === undefined) return res.status(400).json({ error: "Invalid game ID." });
 
   try {
     const game = await getGame(gameId, playerId);
@@ -59,7 +59,7 @@ gameRouter.get("/game/:id/turn", async (req, res, next) => {
   if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
-  if (!gameId) return res.status(400).json({ error: "Invalid game ID." });
+  if (gameId === undefined) return res.status(400).json({ error: "Invalid game ID." });
 
   try {
     const game = await getGame(gameId, playerId);
@@ -91,7 +91,7 @@ gameRouter.put("/game/:id/:piece/place", async (req, res, next) => {
   const posX = parseInteger(req.body.posX);
   const posY = parseInteger(req.body.posY);
 
-  if (!gameId || !pieceId || posX === undefined || posY === undefined) {
+  if (gameId === undefined || !pieceId || posX === undefined || posY === undefined) {
     return res.status(400).json({ error: "Game ID, piece ID, posX, and posY are required integers." });
   }
 
@@ -111,7 +111,7 @@ gameRouter.put("/game/:id/:piece/hold", async (req, res, next) => {
 
   const gameId = parseInteger(Number(req.params.id));
   const pieceId = parseInteger(Number(req.params.piece));
-  if (!gameId || !pieceId) return res.status(400).json({ error: "Game ID and piece ID are required integers." });
+  if (gameId === undefined || !pieceId) return res.status(400).json({ error: "Game ID and piece ID are required integers." });
 
   try {
     const game = await holdPiece(gameId, playerId, pieceId);
@@ -129,7 +129,7 @@ gameRouter.post("/game/:id/confirm", async (req, res, next) => {
   if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
-  if (!gameId) return res.status(400).json({ error: "A valid game ID is required." });
+  if (gameId === undefined) return res.status(400).json({ error: "A valid game ID is required." });
 
   try {
     const game = await confirmSetup(gameId, playerId);
@@ -151,7 +151,7 @@ gameRouter.put("/game/:id/:piece/move", async (req, res, next) => {
   const posX = parseInteger(req.body.posX);
   const posY = parseInteger(req.body.posY);
 
-  if (!gameId || !pieceId || posX === undefined || posY === undefined) {
+  if (gameId === undefined || !pieceId || posX === undefined || posY === undefined) {
     return res.status(400).json({ error: "Game ID, piece ID, posX, and posY are required integers." });
   }
 
