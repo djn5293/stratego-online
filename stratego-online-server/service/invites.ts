@@ -30,10 +30,10 @@ function parseInteger(value: unknown): number | undefined {
 // Send a challenge: POST /invites/:recipient/send
 inviteRouter.post("/invites/:recipient/send", async (req, res, next) => {
   const senderId = authenticatePlayer(req, res);
-  if (!senderId) return;
+  if (senderId === undefined) return;
 
   const recipientId = parseInteger(req.params.recipient);
-  if (!recipientId) {
+  if (recipientId === undefined) {
     return res.status(400).json({ error: "A valid recipient ID is required." });
   }
 
@@ -57,7 +57,7 @@ inviteRouter.post("/invites/:recipient/send", async (req, res, next) => {
 // Use ?pending=true to return only pending, unexpired invitations.
 inviteRouter.get("/invites/received", async (req, res, next) => {
   const recipientId = authenticatePlayer(req, res);
-  if (!recipientId) return;
+  if (recipientId === undefined) return;
 
   try {
     const pendingOnly = req.query.pending === "true";
@@ -72,7 +72,7 @@ inviteRouter.get("/invites/received", async (req, res, next) => {
 // Use ?pending=true to return only pending, unexpired invitations.
 inviteRouter.get("/invites/sent", async (req, res, next) => {
   const senderId = authenticatePlayer(req, res);
-  if (!senderId) return;
+  if (senderId === undefined) return;
 
   try {
     const pendingOnly = req.query.pending === "true";
@@ -87,7 +87,7 @@ inviteRouter.get("/invites/sent", async (req, res, next) => {
 // Accept a challenge: POST /invites/:invite/accept
 inviteRouter.post("/invites/:invite/accept", async (req, res, next) => {
   const recipientId = authenticatePlayer(req, res);
-  if (!recipientId) return;
+  if (recipientId === undefined) return;
 
   const inviteId = parseInteger(req.params.invite);
   if (!inviteId) return res.status(400).json({ error: "A valid invitation ID is required." });
@@ -113,7 +113,7 @@ inviteRouter.post("/invites/:invite/accept", async (req, res, next) => {
 // Reject a challenge: PUT /invites/:invite/reject
 inviteRouter.put("/invites/:invite/reject", async (req, res, next) => {
   const recipientId = authenticatePlayer(req, res);
-  if (!recipientId) return;
+  if (recipientId === undefined) return;
 
   const inviteId = parseInteger(req.params.invite);
   if (!inviteId) return res.status(400).json({ error: "A valid invitation ID is required." });

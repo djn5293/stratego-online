@@ -17,7 +17,7 @@ function isUniqueViolation(error: unknown): boolean {
  */
 export function authenticatePlayer(req: express.Request, res: express.Response): number | undefined {
   const playerId = req.session.playerId;
-  if (!playerId) {
+  if (playerId === undefined) {
     res.status(401).json({ error: "Not authenticated." });
     return undefined;
   }
@@ -83,7 +83,7 @@ authRouter.post("/login", async (req, res, next) => {
 // End the server-side login session and remove its cookie from the client.
 authRouter.post("/logout", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if(!playerId){
+  if (playerId === undefined){
     return;
   }
   try {
@@ -121,7 +121,7 @@ authRouter.get("/getPlayer/:id", async (req, res, next) => {
   // const playerId = await req.body.playerId;
   const playerId = parseInt(req.params.id);
   try {
-    if(playerId){
+    if(!Number.isNaN(playerId)){
       //if a playerId exists in the session, try to get a user tied to the ID 
       const me = await getPlayer(playerId);
       
@@ -141,12 +141,12 @@ authRouter.get("/getPlayer/:id", async (req, res, next) => {
 
 authRouter.get("/me", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if(!playerId){
+  if (playerId === undefined){
     return;
   }
 
   try {
-    if(playerId){
+    if(playerId !== undefined){
       //if a playerId exists in the session, try to get a user tied to the ID 
       const me = await getPlayer(playerId);
       
@@ -167,7 +167,7 @@ authRouter.get("/me", async (req, res, next) => {
 //get whether or not the player is logged in.
 authRouter.get("/isLoggedIn", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if(!playerId){
+  if (playerId === undefined){
     return;
   }
   try{

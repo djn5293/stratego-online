@@ -31,7 +31,7 @@ gameRouter.post("/new_game", async (req, res, next) => {
 // Return the board and both players' pieces to an authenticated participant.
 gameRouter.get("/game/:id", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if (!playerId) return;
+  if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
   if (!gameId) return res.status(400).json({ error: "Invalid game ID." });
@@ -56,7 +56,7 @@ gameRouter.get("/game/:id", async (req, res, next) => {
 // Get the player whose turn it is and whether the game is over.
 gameRouter.get("/game/:id/turn", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if (!playerId) return;
+  if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
   if (!gameId) return res.status(400).json({ error: "Invalid game ID." });
@@ -84,7 +84,7 @@ gameRouter.get("/game/:id/turn", async (req, res, next) => {
 // Body format: { "posX": 3, "posY": 7 }
 gameRouter.put("/game/:id/:piece/place", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if (!playerId) return;
+  if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
   const pieceId = parseInteger(Number(req.params.piece));
@@ -107,7 +107,7 @@ gameRouter.put("/game/:id/:piece/place", async (req, res, next) => {
 // Temporarily move one own piece off the board during setup.
 gameRouter.put("/game/:id/:piece/hold", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if (!playerId) return;
+  if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
   const pieceId = parseInteger(Number(req.params.piece));
@@ -126,7 +126,7 @@ gameRouter.put("/game/:id/:piece/hold", async (req, res, next) => {
 // Normal movement becomes available only after both participants confirm.
 gameRouter.post("/game/:id/confirm", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if (!playerId) return;
+  if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
   if (!gameId) return res.status(400).json({ error: "A valid game ID is required." });
@@ -144,7 +144,7 @@ gameRouter.post("/game/:id/confirm", async (req, res, next) => {
 // Body format: { "posX": 3, "posY": 5 }
 gameRouter.put("/game/:id/:piece/move", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if (!playerId) return;
+  if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
   const pieceId = parseInteger(Number(req.params.piece));
@@ -193,7 +193,7 @@ gameRouter.put("/game/:id/:piece/move", async (req, res, next) => {
 gameRouter.get("/my-games", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
   
-  if(!playerId){
+  if (playerId === undefined){
     return res.status(401).json({error: "Not authenticated"});
   }
 
@@ -209,7 +209,7 @@ gameRouter.get("/my-games", async (req, res, next) => {
 //forfeit a game
 gameRouter.put("/game/:id/forfeit", async (req, res, next) => {
   const playerId = authenticatePlayer(req, res);
-  if (!playerId) return;
+  if (playerId === undefined) return;
 
   const gameId = parseInteger(Number(req.params.id));
   if (gameId === undefined) return res.status(400).json({ error: "Invalid game ID." });
