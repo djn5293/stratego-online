@@ -141,7 +141,7 @@ export function disconnectChat(): void {
 /** Request room membership, queueing it until the authenticated socket is open. */
 export function joinRoom(room: RoomDescriptor): boolean {
   joinedRooms.set(roomIdentity(room), room);
-  console.log("Room joined")
+  console.log("Room joined");
   const connection = socket ?? connectChat();
   if (!connection) return false;
   if (connection.readyState === WebSocket.OPEN) {

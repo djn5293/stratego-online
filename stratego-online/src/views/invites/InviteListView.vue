@@ -38,7 +38,7 @@ async function loadInvites() {
     const sentResponse = await getSentInvites(true);
     received.value = receivedResponse.invites ?? [];
     sent.value = sentResponse.invites ?? [];
-    console.log(sent.value);
+    // console.log(sent.value);
   } catch (err) {
     error.value = errAsError(err, "Could not load invitations.");
   } finally {

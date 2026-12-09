@@ -43,9 +43,7 @@ interface Piece {
 
     try{
       const response = await getMyGames();
-      // console.log(response);
       games.value = response.games ?? [];
-      console.log(games.value);
       // games.value?.forEach()
     } catch(err) {
       error.value = errAsError(err, "Could not load your games.")

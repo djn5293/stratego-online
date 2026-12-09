@@ -2,7 +2,7 @@ import api from './api';
 
 /** Authenticate a user and create the server-side session. */
 export async function login(content: object) {
-  console.log("axios logging in")
+  // console.log("axios logging in")
   const response = await api.post('/login', content);
   return response.data;
 }

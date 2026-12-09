@@ -74,7 +74,6 @@ function pointerToSvg(event: PointerEvent): { x: number; y: number } {
 
 // Select a piece and begin tracking its pointer for drop collision detection.
 function startDrag(event: PointerEvent, piece: Piece) {
-  // console.log(piece.allegiance);
   event.stopPropagation();
   draggingPieceId.value = piece.id;
   const point = pointerToSvg(event);

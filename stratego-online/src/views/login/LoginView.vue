@@ -26,7 +26,7 @@ async function handleSubmit() {
     const redirect = router.currentRoute.value.query.redirect;
     await router.push(typeof redirect === "string" ? redirect : { name: "invites" });
   } catch (err) {
-    console.log(typeof err);
+    // console.log(typeof err);
     error.value = errAsError(err, "Encountered an issue while logging in")
   } finally {
     submitting.value = false;
