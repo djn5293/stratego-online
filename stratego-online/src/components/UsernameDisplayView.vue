@@ -25,6 +25,7 @@ async function loadUser() {
   error.value = null;
 
   try {
+    console.log("Player ID: ", props.userId);
     const response = await getPlayer(props.userId);
     console.log(response);
     user.value = response.user;
@@ -45,6 +46,7 @@ function getUsername(){
 }
 
 onMounted(loadUser);
+// onUpdated(loadUser);
 </script>
 <template>
   <span v-if="loading">LOADING USERNAME</span>

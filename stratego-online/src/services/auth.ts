@@ -33,6 +33,8 @@ export async function getMe() {
 }
 
 export async function getPlayer(id: number) {
+  console.log("Sending request for player: ", id);
   const response = await api.get(`/getPlayer/${id}`);
+  console.log(`Data for player ${id}: `, response.data);
   return response.data;
 }

@@ -124,7 +124,9 @@ authRouter.get("/allPlayers", async (req, res, next) => {
  */
 authRouter.get("/getPlayer/:id", async (req, res, next) => {
   // const playerId = await req.body.playerId;
+  console.log("Getting Player...")
   const playerId = parseInt(req.params.id);
+  console.log("Getting info for player: ", playerId);
   try {
     if(!Number.isNaN(playerId)){
       //if a playerId exists in the session, try to get a user tied to the ID 
