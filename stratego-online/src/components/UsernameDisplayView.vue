@@ -27,9 +27,9 @@ async function loadUser() {
   try {
     console.log("Player ID: ", props.userId);
     const response = await getPlayer(props.userId);
-    console.log(response);
+    // console.log(response);
     user.value = response.user;
-    console.log(user.value?.username);
+    // console.log(user.value?.username);
   } catch (err) {
     error.value = errAsError(err, "Could not load username.")
   } finally {
