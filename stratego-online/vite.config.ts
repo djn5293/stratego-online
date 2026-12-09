@@ -14,6 +14,15 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), '');
 
   const targetURL = env.VITE_BACKEND_HOST;
+  const proxy = {
+    '/api': {
+      target: targetURL,
+      changeOrigin: true,
+      secure: true,
+      ws: true,
+      rewrite: (path: string) => path.replace(/^\/api/, ''),
+    },
+  };
   return {
   plugins: [
     vue(),
@@ -25,15 +34,11 @@ export default defineConfig(({mode}) => {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  server: {
-    proxy: {
-      '/api': {
-        target: targetURL,
-        changeOrigin: true,
-        secure: true,
-        ws: true,
-        rewrite: (path) => path.replace(/^\/api/, ''),
-      }
-    }
-  }
+  server: { proxy },
+  // `vite preview` serves the production build; it needs its own proxy config.
+  preview: {
+    proxy,
+    host: '0.0.0.0',
+    allowedHosts: true,
+  },
 }})
