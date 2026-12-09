@@ -22,7 +22,7 @@ async function hashPassword(rawPassword: string): Promise<string> {
  * Register a new user.
  * @throws PostgreSQL error 23505 when the username is already in use.
  */
-export async function signUp(username: string, rawPassword: string): Promise<PublicPlayer> {
+export async function signUp(username: string, rawPassword: string): Promise<PublicPlayer | null> {
   const cleanUsername = sanitizeString(username);
   const passwordHash = await hashPassword(sanitizeString(rawPassword));
 
@@ -36,7 +36,9 @@ export async function signUp(username: string, rawPassword: string): Promise<Pub
   const player = result.rows[0];
   if (!player) throw new Error("Unable to create player.");
 
-  return { id: player.id, username: player.uname };
+  return login(username, rawPassword); //log in after signing up.
+
+  // return { id: player.id, username: player.uname };
 }//signup
 
 /** Authenticate a user and return only public player data when successful. */
