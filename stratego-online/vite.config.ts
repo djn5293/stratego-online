@@ -41,7 +41,7 @@ export default defineConfig(({mode}) => {
       "x-content-type-options": "nosniff",
       "x-frame-options": "deny",
       "x-xss-protection": "1; mode=block",
-      "content-security-policy": "script-src 'self' 'sha256-ljgfRyA+rQLdERYr90sJ9dRLkTYUnUIAHmR1dX6cvmQ='"
+      "content-security-policy": "script-src 'self' 'sha256-ljgfRyA+rQLdERYr90sJ9dRLkTYUnUIAHmR1dX6cvmQ=' 'none'"
     }
    },
   // `vite preview` serves the production build; it needs its own proxy config.
