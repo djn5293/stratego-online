@@ -76,12 +76,14 @@ onMounted(loadInvites);
 
     <section v-if="!loading">
       <h2>Received</h2>
-      <table class="received-invite-list">
+      <table class="invite-list">
         <tr v-for="invite in received" :key="invite.id" class="invite-row">
-          <strong>
-            From player
-            <UsernameDisplayView :user-id="invite.senderId"></UsernameDisplayView>
-          </strong>
+          <td>
+            <strong>
+              From player
+              <UsernameDisplayView :user-id="invite.senderId"></UsernameDisplayView>
+            </strong>
+          </td>
           <td>
             <button type="button" @click="accept(invite.id)" class="accept-btn">Accept</button>
           </td>
@@ -93,11 +95,9 @@ onMounted(loadInvites);
       <p v-if="received.length === 0">No pending invitations.</p>
 
       <h2>Sent</h2>
-      <table class="sent-invite-list">
+      <table class="invite-list">
         <tr v-for="invite in sent" :key="invite.id" class="invite-row">
-          <td><strong>To player {{ invite.recipientId }}</strong></td>
           <td><UsernameDisplayView :user-id="invite.recipientId"></UsernameDisplayView></td>
-          <td><span>Pending</span></td>
         </tr>
       </table>
       <p v-if="sent.length === 0">No pending sent invitations.</p>
