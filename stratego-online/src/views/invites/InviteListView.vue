@@ -93,8 +93,8 @@ onMounted(loadInvites);
       <h2>Sent</h2>
       <ul class="item-list">
         <li v-for="invite in sent" :key="invite.id" class="item-row">
-          <strong>To player {{ invite.recipientId }}</strong>
-          <UsernameDisplayView :user-id="invite.recipientId"></UsernameDisplayView>
+          <strong>To player {{ invite.recipientId }}</strong><br/>
+          <UsernameDisplayView :user-id="invite.recipientId"></UsernameDisplayView><br/>
           <span>Pending</span>
         </li>
       </ul>
