@@ -35,7 +35,15 @@ export default defineConfig(({mode}) => {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-  server: { proxy },
+  server: { proxy,
+    headers: {
+      "strict-transport-security": "max-age=86400; includeSubDomains",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "deny",
+      "x-xss-protection": "1; mode=block",
+      "content-security-policy": "script-src 'self' 'sha256-ljgfRyA+rQLdERYr90sJ9dRLkTYUnUIAHmR1dX6cvmQ='"
+    }
+   },
   // `vite preview` serves the production build; it needs its own proxy config.
   preview: {
     proxy,
