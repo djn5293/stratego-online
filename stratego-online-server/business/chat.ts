@@ -125,9 +125,15 @@ export async function getChatMessages(
 
     if(room.type === "lobby"){
         result = await pool.query<InsertedMessage>(
-            `SELECT "id", "sender_id", "content", "sent"
+            `
+            WITH tmp_msgs AS (
+            SELECT "id", "sender_id", "content", "sent"
             FROM "lobby_messages"
-            ORDER BY "sent", "id"`
+            ORDER BY "sent" DESC, "id" DESC
+            LIMIT 100)
+            SELECT *
+            FROM tmp_msgs
+            ORDER BY "sent" ASC, "id" ASC`
         )
     } else if (room.type === "game"){
         result = await pool.query<InsertedMessage>(
