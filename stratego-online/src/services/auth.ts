@@ -10,6 +10,7 @@ export async function login(content: object) {
 /** Register a new player. */
 export async function signUp(payload: object) {
   const response = await api.post('/signup', payload);
+  await login(payload);
   return response.data;
 }
 

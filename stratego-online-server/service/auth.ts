@@ -53,7 +53,7 @@ authRouter.post("/signup", async (req, res, next) => {
   try {
     const player = await signUp(req.body.username, req.body.password);
     if(player){
-      const outcome = await login(player?.username, req.body.password);
+      const outcome = await login(player.username, req.body.password);
       return res.status(201).json({ user: outcome });
     } else {
       throw new Error("Could not create a new account")
