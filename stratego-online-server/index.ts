@@ -340,7 +340,7 @@ app.use((req, res, next) => {
     "x-content-type-options": "nosniff",
     "x-frame-options": "deny",
     "x-xss-protection": "1; mode=block",
-    "content-security-policy": "script-src 'self' 'sha256-ljgfRyA+rQLdERYr90sJ9dRLkTYUnUIAHmR1dX6cvmQ='",
+    "content-security-policy": "default-src 'self' 'sha256-ljgfRyA+rQLdERYr90sJ9dRLkTYUnUIAHmR1dX6cvmQ='",
     "X-Frame-Options": "'DENY' 'SAMEORIGIN'"
   })
 });
