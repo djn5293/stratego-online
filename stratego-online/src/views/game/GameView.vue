@@ -262,9 +262,7 @@ onBeforeUnmount(stopGamePolling);
         <h3 v-else class="victory-message">This game is over.</h3>
         <p>Victory condition: {{ game.victoryCondition ?? "Unknown" }}</p>
       </template>
-      <h3 v-else class="turn-tracker">
-        {{ game.currentPlayerId ===  meStore.me?.id ? "Your Turn" : "Opponent's Turn"}}
-      </h3>
+
     </div> <!--end of v-if=game-->
 
     <!-- Setup phase controls are shown only while a game is loaded. -->
@@ -282,6 +280,9 @@ onBeforeUnmount(stopGamePolling);
     </div>
 
     <ChatBox v-if="game && chatRoom" :room="chatRoom"/>
+    <h3 v-if="game && game.phase === 'playing'" class="turn-tracker">
+      {{ game.currentPlayerId ===  meStore.me?.id ? "Your Turn" : "Opponent's Turn"}}
+    </h3>
 
     <GameBoardView
       v-if="game"
