@@ -16,7 +16,7 @@ const { me } = storeToRefs(meStore)
         {{ me.username }}
       </div>
       <nav>
-        <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/">General Chat</RouterLink>
         <RouterLink to="/login" v-if="!meStore.isLoggedIn">Login</RouterLink>
         <template v-else>
           <RouterLink to="/logout">Logout</RouterLink>
