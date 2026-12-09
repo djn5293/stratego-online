@@ -52,8 +52,12 @@ function startSession(req: express.Request, playerId: number): Promise<void> {
 authRouter.post("/signup", async (req, res, next) => {
   try {
     const player = await signUp(req.body.username, req.body.password);
-    const outcome = await login(req.body.username, req.body.password);
-    return res.status(201).json({ user: outcome });
+    if(player){
+      const outcome = await login(player?.username, req.body.password);
+      return res.status(201).json({ user: outcome });
+    } else {
+      throw new Error("Could not create a new account")
+    }
   } catch (error) {
     if (isUniqueViolation(error)) {
       return res.status(409).json({ error: "Username is already taken." });
