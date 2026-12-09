@@ -54,12 +54,12 @@ onMounted(loadPlayers);
     <p v-if="message" class="success">{{ message }}</p>
     <p v-if="error" class="error">{{ translateErrMsg(error) }}</p>
 
-    <ul v-if="!loading" class="item-list">
-      <li v-for="player in players" :key="player.id" class="item-row">
-        <strong>{{ player.username }}</strong>
-        <button type="button" @click="invitePlayer(player.id)">Invite</button>
-      </li>
-    </ul>
+    <table v-if="!loading" class="item-list">
+      <tr v-for="player in players" :key="player.id" class="item-row">
+        <td><strong>{{ player.username }}</strong></td>
+        <td><button type="button" @click="invitePlayer(player.id)">Invite</button></td>
+      </tr>
+    </table>
 
     <p v-if="!loading && players.length === 0">No other players are available.</p>
   </main>
