@@ -79,3 +79,15 @@
 .playerPlate.playerTwo{
   background: var(--p-two-colour);
 }
+
+.game-listing{
+  list-style: none;
+  margin: 1rem;
+  padding: 1rem;
+  border: var(--color-border) solid 1px;
+  max-width: fit-content;
+}
+
+.game-listing-players-header{
+  text-align: center;
+}
