@@ -10,6 +10,7 @@ import {
 // import { getPlayer } from "@/services/auth";
 import UsernameDisplayView from "@/components/UsernameDisplayView.vue";
 import { errAsError, translateErrMsg } from "@/services/error";
+import '@/assets/invites.css';
 
 interface Invite {
   id: number;
